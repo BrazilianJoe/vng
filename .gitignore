@@ -1,0 +1,5 @@
+node_modules/
+*.vng.br
+.env*
+.DS_Store
+Thumbs.db

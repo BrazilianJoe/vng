@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.vng binary
+*.pngvoxel binary
+*.png binary
