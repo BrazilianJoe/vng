@@ -1,18 +1,18 @@
 # VNG · Voxel Network Graphics
 
-**A tiny binary format for delivering colored voxel models to browsers and game engines.**
+**VNG is the delivery format for [PNGvoxel](https://github.com/BrazilianJoe/pngvoxel) models.** Its goal is to send the same model in as few bytes as possible, especially on the web. Convert the editable PNG sheet to VNG, then serve it with Brotli compression.
 
 ![The mushroom cottage with its eleven header bytes, raw size and Brotli size](assets/hero.png)
 
-The [cottage](examples/cottage.vng) has 43 × 43 × 40 cells and 23 colors. Its 11-byte header, 92-byte palette and 73,960 indices add up to 74,063 bytes. [See how to send it in 3,176 bytes](DELIVERY.md).
+The [cottage](examples/cottage.pngvoxel) takes **3,980 bytes as PNGvoxel** and **3,176 bytes as [VNG served with Brotli](DELIVERY.md)**. Both preserve all 73,960 cells, the 23-color palette and the pivot.
 
 [Draft v1 specification](SPEC.md) · [Reference codec](vng.mjs) · [Example assets](examples/) · [HTTP delivery](DELIVERY.md) · [PNGvoxel authoring](https://github.com/BrazilianJoe/pngvoxel)
 
-## Why ship a voxel grid?
+## Why convert PNGvoxel to VNG?
 
-A dungeon torch might appear hundreds of times in a game. Artists want to edit it as layers of pixel art. An engine wants to look up any cell, preserve its color and opacity, and place the model around the same pivot every time.
+You can serve PNGvoxel directly. When download size matters, the [converter](https://github.com/BrazilianJoe/pngvoxel#try-it) takes the same voxel indices out of the image tiles and writes them in a continuous grid. Long stretches of air and repeated colors give Brotli patterns it can compress efficiently. Raw VNG is often larger than the PNG sheet, so compare the compressed response sizes for your models.
 
-[PNGvoxel](https://github.com/BrazilianJoe/pngvoxel) keeps those layers in a PNG sheet. VNG exports the same model to a flat byte array. A browser can validate the file and expose the grid directly from the downloaded buffer. From there a game can share one asset across instances, build a surface mesh, or upload the indices to a 3D texture.
+When a web server sends VNG with `Content-Encoding: br`, the browser decompresses the response automatically. The VNG reader can then validate the file and expose the grid directly from the downloaded buffer. From there a game can share one asset across instances, build a surface mesh, or upload the indices to a 3D texture.
 
 ```text
   11 bytes            4 bytes per color            1 byte per voxel
