@@ -10,9 +10,9 @@ The [cottage](examples/cottage.pngvoxel) takes **3,980 bytes as PNGvoxel** and *
 
 ## Why convert PNGvoxel to VNG?
 
-You can serve PNGvoxel directly. When download size matters, the [converter](https://github.com/BrazilianJoe/pngvoxel#try-it) takes the same voxel indices out of the image tiles and writes them in a continuous grid. Long stretches of air and repeated colors give Brotli patterns it can compress efficiently. Raw VNG is often larger than the PNG sheet, so compare the compressed response sizes for your models.
+You can serve PNGvoxel directly. When download size matters, the [converter](https://github.com/BrazilianJoe/pngvoxel#delivery) takes the same voxel indices out of the image tiles and writes them in a continuous grid. Long stretches of air and repeated colors give Brotli patterns it can compress efficiently. Raw VNG is often larger than the PNG sheet, so compare the compressed response sizes for your models.
 
-When a web server sends VNG with `Content-Encoding: br`, the browser decompresses the response automatically. The VNG reader can then validate the file and expose the grid directly from the downloaded buffer. From there a game can share one asset across instances, build a surface mesh, or upload the indices to a 3D texture.
+After download, the VNG reader validates the file and exposes the grid directly from the decoded buffer. From there a game can share one asset across instances, build a surface mesh, or upload the indices to a 3D texture.
 
 ```text
   11 bytes            4 bytes per color            1 byte per voxel
@@ -59,9 +59,19 @@ console.log(writeVng(brick).length); // 27
 
 `readVng(bytes)` accepts a `Uint8Array`, validates every index and returns `{ w, h, d, origin, palette, indices }`. The last two fields are views into the input. Use `Uint8Array.from(view)` if you need a private copy. `writeVng(brick)` validates the model and returns a new `Uint8Array`. Both functions throw on invalid input.
 
-## What does it cost to send?
+## WTF is Brotli?
 
-[Brotli](DELIVERY.md) compresses repeated byte patterns for transport. VNG stores one byte even for an empty cell, so serving uncompressed VNG can be expensive. On these fixtures the repetitive grid compressed well.
+[Brotli](https://www.rfc-editor.org/rfc/rfc7932.html) is lossless compression for bytes. Think of it like a zip file your browser unpacks automatically. VNG uses one byte for every cell, even empty air. Brotli can describe a long run of empty cells in very few bytes.
+
+Take the cottage. Its raw VNG file is **74,063 bytes**. With quality-11 Brotli, only **3,176 bytes** of model data cross the network. The browser gives your game all **74,063 original bytes**, ready for `readVng()`.
+
+1. The browser advertises `br` in `Accept-Encoding`.
+2. The server sends the compressed body with `Content-Encoding: br`.
+3. Your code calls `fetch("cottage.vng")` as usual. The browser handles decompression.
+
+**Will my host do this?** [Vercel](https://vercel.com/kb/guide/vercel-vs-railway) supports automatic Brotli. [Apache](https://httpd.apache.org/docs/2.4/en/mod/mod_brotli.html) and [NGINX](https://docs.nginx.com/nginx/admin-guide/installing-nginx/installing-nginx-plus/) have Brotli modules. [Caddy](https://caddyserver.com/docs/caddyfile/directives/file_server) can serve precompressed files. Check the actual `.vng` response in your browser’s Network tab for `Content-Encoding: br`. Host rules for file size and media type can affect the result. [See how to precompress and verify delivery](DELIVERY.md).
+
+## What does it cost to send?
 
 | Sample | PNGvoxel | Raw VNG | VNG over Brotli |
 |---|---:|---:|---:|
