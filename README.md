@@ -8,7 +8,13 @@ The [castle](examples/castle.pngvoxel) takes **5,207 bytes as PNGvoxel** and **3
 
 [Draft v1 specification](SPEC.md) · [Reference codec](vng.mjs) · [Example assets](examples/) · [HTTP delivery](DELIVERY.md) · [PNGvoxel authoring](https://github.com/BrazilianJoe/pngvoxel)
 
-## Why convert PNGvoxel to VNG?
+## But, why?
+
+I’d already built [PNGvoxel](https://github.com/BrazilianJoe/pngvoxel) for my tiny browser games. I could draw a whole castle in Aseprite and send it to the browser in about 5 KB. Then I asked myself, “Is that as good as it gets? Can I make it even smaller?”
+
+The sprite sheet makes it easy for me to edit the model, but the game just needs the voxels. So I tried lining them up in the order the game reads them and letting Brotli compress the result. That shaved another 1,848 bytes off the castle’s download without losing a single voxel.
+
+## How it works
 
 You can serve PNGvoxel directly. When download size matters, the [converter](https://github.com/BrazilianJoe/pngvoxel#delivery) takes the same voxel indices out of the image tiles and writes them in a continuous grid. Long stretches of air and repeated colors give Brotli patterns it can compress efficiently. Raw VNG is often larger than the PNG sheet, so compare the compressed response sizes for your models.
 
