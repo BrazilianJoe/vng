@@ -81,15 +81,15 @@ Take the castle. Its raw VNG file is **171,423 bytes**. With quality-11 Brotli, 
 
 ![Castle, tower, soldier and skeleton rendered from the voxel files](assets/medieval.png)
 
-| Sample | PNGvoxel | Raw VNG | VNG over Brotli |
-|---|---:|---:|---:|
-| [Torch](examples/torch.vng) | 183 B | 260 B | 116 B |
-| Castle ([PNGvoxel](examples/castle.pngvoxel) · [VNG](examples/castle.vng)) | 5,207 B | 171,423 B | 3,359 B |
-| Tower ([PNGvoxel](examples/tower.pngvoxel) · [VNG](examples/tower.vng)) | 3,133 B | 68,223 B | 2,285 B |
-| Soldier ([PNGvoxel](examples/soldier.pngvoxel) · [VNG](examples/soldier.vng)) | 2,760 B | 117,377 B | 1,493 B |
-| Skeleton ([PNGvoxel](examples/skeleton.pngvoxel) · [VNG](examples/skeleton.vng)) | 3,590 B | 156,319 B | 2,653 B |
-| [Dungeon](examples/dungeon.vng) | 4,263 B | 262,235 B | 2,286 B |
-| **All 16 opaque examples** | **36,359 B** | **1,164,612 B** | **25,497 B** |
+| Sample | PNGvoxel | Raw VNG | VNG over Brotli | Reduction vs PNGvoxel |
+|---|---:|---:|---:|---:|
+| [Torch](examples/torch.vng) | 183 B | 260 B | 116 B | 36.61% |
+| Castle ([PNGvoxel](examples/castle.pngvoxel) · [VNG](examples/castle.vng)) | 5,207 B | 171,423 B | 3,359 B | 35.49% |
+| Tower ([PNGvoxel](examples/tower.pngvoxel) · [VNG](examples/tower.vng)) | 3,133 B | 68,223 B | 2,285 B | 27.07% |
+| Soldier ([PNGvoxel](examples/soldier.pngvoxel) · [VNG](examples/soldier.vng)) | 2,760 B | 117,377 B | 1,493 B | 45.91% |
+| Skeleton ([PNGvoxel](examples/skeleton.pngvoxel) · [VNG](examples/skeleton.vng)) | 3,590 B | 156,319 B | 2,653 B | 26.10% |
+| [Dungeon](examples/dungeon.vng) | 4,263 B | 262,235 B | 2,286 B | 46.38% |
+| **All 16 opaque examples** | **36,359 B** | **1,164,612 B** | **25,497 B** | **29.87%** |
 
 The compressed VNG bodies saved **10,862 bytes (29.87%)** compared with the original PNGvoxel files in this collection. [Reproduce the measurement](measure.mjs) with `node measure.mjs`. It uses one independent quality-11 stream per file, excluding HTTP headers and the separate glass conformance vector. Reference run on Node.js 24.11.1 with Brotli 1.1.0. Actual results depend on content and encoder settings. For example, compressing the 27-byte glass vector produces 31 bytes.
 
