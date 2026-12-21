@@ -2,9 +2,11 @@
 
 **VNG is the delivery format for [PNGvoxel](https://github.com/BrazilianJoe/pngvoxel) models.** Its goal is to send the same model in as few bytes as possible, especially on the web. Convert the editable PNG sheet to VNG, then serve it with Brotli compression.
 
-![The castle with its eleven header bytes, raw size and Brotli size](assets/hero.png)
+![Brotli compresses the 171,423-byte VNG castle to 3,359 bytes for transfer. The browser restores the original bytes and the castle is reconstructed layer by layer.](assets/castle-delivery.gif)
 
-The [castle](examples/castle.pngvoxel) takes **5,207 bytes as PNGvoxel** and **3,359 bytes as [VNG served with Brotli](DELIVERY.md)**. Both preserve all 171,288 cells, the 31-color palette and the pivot.
+The [castle](examples/castle.pngvoxel) takes **5,207 bytes as PNGvoxel** and **3,359 bytes as [VNG served with Brotli](DELIVERY.md)**. That’s a **35.49% smaller download**. The browser decompresses the response and gives the game the original [171,423-byte VNG file](examples/castle.vng), byte for byte.
+
+[View the still illustration and VNG header](assets/hero.png)
 
 [Draft v1 specification](SPEC.md) · [Reference codec](vng.mjs) · [Example assets](examples/) · [HTTP delivery](DELIVERY.md) · [PNGvoxel authoring](https://github.com/BrazilianJoe/pngvoxel)
 
