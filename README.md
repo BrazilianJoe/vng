@@ -79,21 +79,30 @@ Take the castle. Its raw VNG file is **171,423 bytes**. With quality-11 Brotli, 
 
 **Will my host do this?** [Vercel](https://vercel.com/kb/guide/vercel-vs-railway) supports automatic Brotli. [Apache](https://httpd.apache.org/docs/2.4/en/mod/mod_brotli.html) and [NGINX](https://docs.nginx.com/nginx/admin-guide/installing-nginx/installing-nginx-plus/) have Brotli modules. [Caddy](https://caddyserver.com/docs/caddyfile/directives/file_server) can serve precompressed files. Check the actual `.vng` response in your browser’s Network tab for `Content-Encoding: br`. Host rules for file size and media type can affect the result. [See how to precompress and verify delivery](DELIVERY.md).
 
+## Mooncap collection
+
+![The Hollow King, Sunwarden and Starweaver](assets/mooncap-guard.png)
+
+The [skeleton](examples/skeleton.vng), [warrior](examples/warrior.vng) and [wizard](examples/wizard.vng) each fit in 14 layers. Together they take **1,057 bytes as PNGvoxel** or **790 bytes as three Brotli-compressed VNG responses**.
+
+![Poppy and Luna](assets/mooncap-fairies.png)
+
+Compare [Poppy](examples/fairy-poppy.vng) and [Luna](examples/fairy-moon.vng) with their six-layer miniatures, [pixie-poppy](examples/pixie-poppy.vng) and [pixie-moon](examples/pixie-moon.vng). The [cottage scene](examples/fairy-cottage.vng) places both miniatures in one brick.
+
+![Mooncap Cottage with two miniature fairies](assets/mooncap-cottage.png)
+
+The [PNGvoxel authoring skill](https://github.com/BrazilianJoe/pngvoxel/tree/main/skills/pngvoxel-authoring) shows how to build and check a model from six pixel art views. Choose the style and detail to suit your project.
+
 ## What does it cost to send?
 
 ![Castle, tower, soldier and skeleton rendered from the voxel files](assets/medieval.png)
 
-| Sample | PNGvoxel | Raw VNG | VNG over Brotli | Reduction vs PNGvoxel |
-|---|---:|---:|---:|---:|
-| [Torch](examples/torch.vng) | 183 B | 260 B | 116 B | 36.61% |
-| Castle ([PNGvoxel](examples/castle.pngvoxel) · [VNG](examples/castle.vng)) | 5,207 B | 171,423 B | 3,359 B | 35.49% |
-| Tower ([PNGvoxel](examples/tower.pngvoxel) · [VNG](examples/tower.vng)) | 3,133 B | 68,223 B | 2,285 B | 27.07% |
-| Soldier ([PNGvoxel](examples/soldier.pngvoxel) · [VNG](examples/soldier.vng)) | 2,760 B | 117,377 B | 1,493 B | 45.91% |
-| Skeleton ([PNGvoxel](examples/skeleton.pngvoxel) · [VNG](examples/skeleton.vng)) | 3,590 B | 156,319 B | 2,653 B | 26.10% |
-| [Dungeon](examples/dungeon.vng) | 4,263 B | 262,235 B | 2,286 B | 46.38% |
-| **All 16 opaque examples** | **36,359 B** | **1,164,612 B** | **25,497 B** | **29.87%** |
+Across **23 examples**, the original PNGvoxel files total **39,166 bytes**. Raw VNG takes **1,111,055 bytes**. Serving each VNG with Brotli brings the total to **27,689 bytes**, saving **11,477 bytes (29.30%)**.
 
-The compressed VNG bodies saved **10,862 bytes (29.87%)** compared with the original PNGvoxel files in this collection. [Reproduce the measurement](measure.mjs) with `node measure.mjs`. It uses one independent quality-11 stream per file, excluding HTTP headers and the separate glass conformance vector. Reference run on Node.js 24.11.1 with Brotli 1.1.0. Actual results depend on content and encoder settings. For example, compressing the 27-byte glass vector produces 31 bytes.
+[See every model, both files and the benchmark results](BENCHMARKS.md). Run `node measure.mjs` to repeat the comparison. We measured one independent stream per model with Node.js v24.11.1 and Brotli 1.1.0 at quality 11, excluding HTTP headers and the glass conformance vector.
+
+For small sprites, check that your host actually sends `Content-Encoding: br`. The wizard takes 252 bytes with Brotli, 1,137 bytes as raw VNG and 333 bytes as PNGvoxel. [Verify the response](DELIVERY.md#verify-the-deployed-bytes) before choosing a delivery format.
+
 
 ## Choosing a representation
 
